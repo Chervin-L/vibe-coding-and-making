@@ -1,0 +1,6 @@
+{
+  "title": "Project board",
+  "paper": "#EEF8F5",
+  "accent": "#A9E3D5",
+  "sections": ["Ideas", "In progress", "Review"]
+}

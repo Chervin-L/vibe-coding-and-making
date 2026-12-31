@@ -1,4 +1,6 @@
 /DeskNote/tasks.json*
 /DeskNote/docs/Completed.txt*
+/DeskNote/settings.local.json*
+/DeskNote/DeskNote.local.ico
 Thumbs.db
 Desktop.ini

@@ -14,9 +14,13 @@ Wrap text to fit the available width. Keep the font size fixed when I resize the
 
 Save my active list automatically in tasks.json beside the program. Record completed tasks with their dates and section names in docs/Completed.txt. Create the folder if needed. Keep the archive in sync when I uncheck a task or undo completion. Keep personal data and backups out of version control.
 
+## Customize the demo
+
+Provide a sample JSON file for the title, paper color, accent color, and starter sections. Read overrides from `settings.local.json` on launch. Preserve saved sections and tasks. Ignore local settings and personalized icons in Git.
+
 ## Launch and pin
 
-Support a user-supplied photo as a custom DeskNote.ico. Bundle a generic checklist icon by default and keep personal photos local. Use it for the window, desktop shortcut, and pinned taskbar button.
+Bundle a checklist icon and prefer an optional local `DeskNote.local.ico` for the window and pinned taskbar button. Explain how to set the same icon on a desktop shortcut.
 
 Launch silently from `Desk Note.lnk` without a visible terminal. Give the app and its pinned shortcut the same Windows application identity. Clicking the pinned icon should open or focus a single DeskNote window, with one DeskNote icon on the taskbar. If the note is minimized, restore it.
 

@@ -54,6 +54,23 @@ if ($Check) { $folder = Join-Path $env:TEMP ([guid]::NewGuid().ToString()) }
 $file = Join-Path $folder 'tasks.json'
 $docs = Join-Path $folder 'docs'
 $history = Join-Path $docs 'Completed.txt'
+function Read-NoteSettings($path) {
+    $options = @{ title = 'My to-do list'; paper = '#FFF4BE'; accent = '#FFDE78'; sections = @('Section 1') }
+    if (!(Test-Path -LiteralPath $path)) { return $options }
+    try {
+        $config = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($config.title -is [string] -and $config.title.Trim()) { $options.title = $config.title.Trim() }
+        foreach ($key in 'paper','accent') {
+            if ($config.$key -is [string] -and $config.$key -match '^#[0-9a-f]{6}$') {
+                $options[$key] = $config.$key
+            }
+        }
+        $names = @($config.sections | Where-Object { $_ -is [string] -and $_.Trim() })
+        if ($names.Count) { $options.sections = $names }
+    } catch { Write-Warning 'Could not read DeskNote settings. Using defaults.' }
+    return $options
+}
+$settings = Read-NoteSettings (Join-Path $folder 'settings.local.json')
 $area = [Windows.SystemParameters]::WorkArea
 $state = @{
     left = $area.Right - 366
@@ -105,7 +122,7 @@ $window = [Windows.Markup.XamlReader]::Parse(@'
    <Button Name="Minimize" DockPanel.Dock="Right" Content="&#x2014;" Width="32" ToolTip="Minimize"/>
    <Button Name="Pin" DockPanel.Dock="Right" FontSize="13"/>
    <Image Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}" Width="24" Height="24" Margin="9,0,5,0"/>
-   <TextBlock Text="My to-do list" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="18" Cursor="SizeAll"/>
+   <TextBlock Name="NoteTitle" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="18" Cursor="SizeAll"/>
   </DockPanel>
   <DockPanel DockPanel.Dock="Top" Margin="16,6,12,4">
    <Button Name="AddSection" DockPanel.Dock="Right" Content="+ Section" Background="#274D42" Foreground="White" FontSize="13"/>
@@ -120,7 +137,11 @@ $window = [Windows.Markup.XamlReader]::Parse(@'
  </Grid>
 </Window>
 '@)
-$iconPath = Join-Path $PSScriptRoot 'DeskNote.ico'
+$window.FindName('NoteTitle').Text = $settings.title
+$window.Background = $settings.paper
+$window.FindName('Bar').Background = $settings.accent
+$iconPath = Join-Path $folder 'DeskNote.local.ico'
+if (!(Test-Path -LiteralPath $iconPath)) { $iconPath = Join-Path $PSScriptRoot 'DeskNote.ico' }
 if (Test-Path -LiteralPath $iconPath) {
     $window.Icon = [Windows.Media.Imaging.BitmapFrame]::Create([uri]$iconPath)
     if (!$Check) {
@@ -441,6 +462,7 @@ function New-Section($title, $sectionId, $draft) {
 </StackPanel>
 '@)
     $section.Tag = if ($sectionId) { $sectionId } else { [guid]::NewGuid().ToString() }
+    $section.Children[0].Background = $settings.accent
     $section.FindName('Heading').Text = $title
     $section.FindName('Entry').Text = $draft
     foreach ($field in 'Heading','Entry') {
@@ -464,7 +486,9 @@ function Restore-Sections {
         New-Section $group.title $group.id $group.draft
         $byId[$group.id] = $Sections.Children[$Sections.Children.Count - 1]
     }
-    if (!$Sections.Children.Count) { New-Section 'Section 1' }
+    if (!$Sections.Children.Count) {
+        foreach ($name in $settings.sections) { New-Section $name }
+    }
     foreach ($task in $state.tasks) {
         $target = $byId[[string]$task.sectionId]
         if (!$target) { $target = $Sections.Children[0] }
@@ -517,6 +541,12 @@ $AddSection.Add_Click({
 $window.Add_Closing({ Save-Note })
 if ($Check) {
     [void][IO.Directory]::CreateDirectory($folder)
+    $testPath = Join-Path $folder 'settings.local.json'
+    '{"title":"Test","sections":["Plan","Build"],"paper":"#EEF8F5","accent":"invalid"}' | Set-Content $testPath
+    $sample = Read-NoteSettings $testPath
+    if ($sample.title -ne 'Test' -or $sample.sections.Count -ne 2 -or $sample.paper -ne '#EEF8F5' -or $sample.accent -ne $settings.accent) {
+        throw 'Local settings or fallback failed'
+    }
     Save-Note
     foreach ($key in 'OemPlus','Add','Subtract','OemMinus','OemPlus') {
         Set-NoteFont ($window.FontSize + (Get-FontStep ([Windows.Input.Key]$key)))
