@@ -2,6 +2,24 @@
 
 DeskNote is a Windows desktop checklist built with Windows PowerShell and WPF. [Read the build prompt](PROMPT.md).
 
+<img src="preview.png" width="408" alt="DeskNote showing two sample workshop sections and two of five tasks completed">
+
+## Build prompt
+
+Create a lightweight, resizable Windows desktop sticky note application for managing daily tasks.
+
+- Support always-on-top positioning and remember window dimensions.
+- Organize tasks into named sections with independently adjustable ordering.
+- Allow drag-and-drop reordering of sections and individual tasks.
+- Control font size using Ctrl +/−, independently of window resizing.
+- Automatically save tasks and archive completed items in a local `docs` folder.
+- Support undo using Ctrl + Z.
+- Use the supplied photograph as the custom application icon.
+- Launch without a visible terminal.
+- Maintain a single application instance and a single custom taskbar icon, including when pinned.
+
+The repository includes a generic checklist icon. To personalize it, replace `DeskNote.ico` in a local copy outside the repository.
+
 ## Run on Windows
 
 1. Keep `DeskNote.ps1`, `OpenNote.vbs`, and `DeskNote.ico` together in a writable folder. The launcher uses Windows Script Host with VBScript and Windows PowerShell 5.1.

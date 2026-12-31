@@ -16,9 +16,9 @@ Save my active list automatically in tasks.json beside the program. Record compl
 
 ## Launch and pin
 
-Use the photo at `C:\Users\17738\Desktop\pictures\wechat_20250527222841.jpg` to create DeskNote.ico. Bundle the icon so the app can run without the original photo. Use it for the window, desktop shortcut, and pinned taskbar button.
+Support a user-supplied photo as a custom DeskNote.ico. Bundle a generic checklist icon by default and keep personal photos local. Use it for the window, desktop shortcut, and pinned taskbar button.
 
-Launch silently from `C:\Users\17738\Desktop\Desk Note.lnk` without a visible terminal. Give the app and its pinned shortcut the same Windows application identity. Clicking the pinned icon should open or focus a single DeskNote window, with one photo icon on the taskbar. If the note is minimized, restore it.
+Launch silently from `Desk Note.lnk` without a visible terminal. Give the app and its pinned shortcut the same Windows application identity. Clicking the pinned icon should open or focus a single DeskNote window, with one DeskNote icon on the taskbar. If the note is minimized, restore it.
 
 ## Acceptance checks
 

@@ -591,8 +591,8 @@ if ($Check) {
     return
 }
 $created = $false
-$activate = [Threading.EventWaitHandle]::new($false, 'AutoReset', 'Local\DeskNoteShow17738')
-$mutex = [Threading.Mutex]::new($true, 'Local\DeskNote17738', [ref]$created)
+$activate = [Threading.EventWaitHandle]::new($false, 'AutoReset', 'Local\DeskNote.Checklist.Show')
+$mutex = [Threading.Mutex]::new($true, 'Local\DeskNote.Checklist.Instance', [ref]$created)
 if (!$created) {
     [void]$activate.Set()
     return
