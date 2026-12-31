@@ -2,7 +2,7 @@
 
 Compare gold prices in Japan, Hong Kong and mainland China. Explore daily retail and buyback prices, then see how an international spot forecast compares with the last close.
 
-Both demos start with the same **fictional prices**. They work without a market feed. The brand names identify example products, and the numbers are for practice only.
+Both demos use synthetic prices and work without a market feed. [View the synthetic demo screenshots](images/Synthetic%20demo/).
 
 | Choose a demo | How to start | What you can do |
 |---|---|---|
@@ -11,19 +11,21 @@ Both demos start with the same **fictional prices**. They work without a market 
 
 If a browser displays the HTML as text, save the file as `Aurum.html` and open the saved copy.
 
+**Dataset note** — The examples below use the author’s personal research data. The project does not include a market dataset. To explore your own prices, import a CSV in **Local research**.
+
 ## Explore the dashboard
 
 ### Markets
 
 Select **Compare markets** and **30D**. Each line starts at 100 on the first shared date. A reading of 103 means the price rose 3% from that starting point. Switch between **Local / gram** and **USD / troy oz** to see how currency conversion changes the comparison.
 
-![Three market cards and an indexed comparison of simulated gold prices](images/markets.png)
+![Gold price trends in Japan, Hong Kong and mainland China](images/Local%20research%20demo/markets.png)
 
 ### Brands
 
 Filter by region and select a product to see its price history. **Buyback** is what the dealer pays. **Retail** is what the customer pays. A dash means the quote is missing. Check whether the price is per gram or per finished item before comparing products.
 
-![Retail and buyback history for a sample product and daily quotes by brand](images/brands.png)
+![Chow Sang Sang retail and buyback prices alongside daily brand quotes](images/Local%20research%20demo/brands.png)
 
 ### Forecast
 
@@ -31,24 +33,24 @@ Choose 1, 5, 10 or 20 trading sessions. **Price outlook** shows the ARIMA(5,1,5)
 
 Compare **ARIMA** and **Last close** under mean absolute error. The smaller number indicates a smaller average miss on those dates. Switch between **Full history** and **Last 259 closes** to see how the training window affects the result.
 
-![Simulated international spot forecast, prediction interval and historical errors](images/forecast.png)
+![International gold spot forecast, prediction interval and historical errors](images/Local%20research%20demo/forecast.png)
 
 ### Data & sources
 
 Choose a series to see its original units, dates and observations. **Export series** saves the selected table. **Export CSV** saves all observations. The Shanghai Gold Exchange close and CCB bank quotes are separate series.
 
-![Simulated Shanghai gold observations with daily prices and volume](images/sources.png)
+![Shanghai Gold Exchange observations with daily prices and volume](images/Local%20research%20demo/sources.png)
 
 ## Start the Python app
 
-Extract **Aurum-Research.zip** and open a terminal in the folder containing `app.py`. Use Python 3.12. The first installation may need internet access to download Python packages.
+Extract **Aurum-Research.zip** and open a terminal in the folder containing `requirements.txt` and the `code` subfolder. Use Python 3.12. The first installation may need internet access to download Python packages.
 
 ```sh
 python -m pip install -r requirements.txt
-python -m streamlit run app.py --global.developmentMode false --server.address 127.0.0.1 --browser.gatherUsageStats false
+python -m streamlit run code/app.py --global.developmentMode false --server.address 127.0.0.1 --browser.gatherUsageStats false
 ```
 
-On Windows, after installation you can double-click **Start Aurum.cmd** instead of running the second command. Open the local address shown in the terminal if the browser does not open automatically. Press **Ctrl+C** in the terminal to stop the app.
+On Windows, after installation you can open the `code` folder and double-click **Start Aurum.cmd** instead of running the second command. Open the local address shown in the terminal if the browser does not open automatically. Press **Ctrl+C** in the terminal to stop the app.
 
 ## Use your own prices
 

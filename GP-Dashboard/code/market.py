@@ -12,7 +12,8 @@ from forecast import RECENT, compare
 from demo import generate, DEMO
 from numpy.linalg import LinAlgError
 
-ROOT = Path(__file__).resolve().parent
+CODE_DIR = Path(__file__).resolve().parent
+ROOT = CODE_DIR.parent
 HTML = ROOT / "Aurum.html"
 FIELDS = "series date time bid ask open high low close volume_kg source".split()
 SPOT_SERIES = {"xauusd", "silvertrade"}
@@ -139,7 +140,7 @@ def render(rows, *, demo=False):
             info["warning"] = "ARIMA fit failed. Check spot history and variation. No estimates shown."
     estimates = json.dumps(info, separators=(",", ":"), allow_nan=False)
     content = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    template = (ROOT / "dashboard.html.template").read_text(encoding="utf-8")
+    template = (CODE_DIR / "dashboard.html.template").read_text(encoding="utf-8")
     return template.replace("/*FORECAST*/{}", estimates).replace("/*OBSERVATIONS*/[]", content)
 
 

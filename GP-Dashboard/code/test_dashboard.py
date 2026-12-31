@@ -58,7 +58,7 @@ class Checks(unittest.TestCase):
             self.assertIn("ARIMA fit failed", market.render(market.demo_rows(), demo=True))
 
     def test_streamlit(self):
-        app = AppTest.from_file(str(market.ROOT / "app.py"), default_timeout=30).run()
+        app = AppTest.from_file(str(market.CODE_DIR / "app.py"), default_timeout=30).run()
         self.assertFalse(app.exception)
         app.radio[0].set_value("Local research").run()
         self.assertEqual(app.session_state.quotes, [])

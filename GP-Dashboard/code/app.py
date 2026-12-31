@@ -1,4 +1,4 @@
-"""Run with streamlit run app.py. Use only local inputs."""
+"""Run with streamlit run code/app.py. Use only local inputs."""
 from datetime import timedelta
 
 import streamlit as st
