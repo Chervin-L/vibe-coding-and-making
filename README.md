@@ -1,6 +1,12 @@
 # Personal applications based on vibe coding and vibe making
 
-A collection of Windows apps you can adapt through prompts and small code changes. Each demo includes its source, a build prompt, and a way to check your changes.
+Explore two demos. Compare gold prices in Aurum or organize a checklist in DeskNote.
+
+## [GP-Dashboard · Aurum](GP-Dashboard/)
+
+Explore simulated gold prices in Japan, Hong Kong and mainland China. Open the HTML file for a quick tour, or run the Python app to import a local CSV and calculate forecasts.
+
+[Download HTML](https://github.com/Chervin-L/vibe-coding-and-making/raw/refs/heads/main/GP-Dashboard/Aurum.html) · [Download ZIP](https://github.com/Chervin-L/vibe-coding-and-making/raw/refs/heads/main/GP-Dashboard/Aurum-Research.zip) · [User guide](GP-Dashboard/#explore-the-dashboard)
 
 ## [DeskNote](DeskNote/)
 

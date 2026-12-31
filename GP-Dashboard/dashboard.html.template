@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>Aurum · East Asian gold</title>
+<style>
+:root{--ink:#172f2c;--muted:#5b6b68;--line:#dfe4df;--green:#006e58;--gold:#aa6a11;--red:#ba493b;--paper:#f5f5f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #dd9c3b;outline-offset:3px}
+button:hover{color:var(--green)}
+button:disabled{opacity:.45;cursor:default}
+h1,h2,h3,p{margin:0}
+h1{font:normal 36px/1.2 Georgia,serif;letter-spacing:-1.25px}
+h2{font-size:18px;line-height:1.35;font-weight:620;letter-spacing:-.45px}
+small,.muted{color:var(--muted);font-size:12px}
+strong{font-weight:600}
+.wrap{max-width:1450px;width:94%;margin:auto}
+.flex,.between,.brand,.mark,nav,.choice,.tick,.tools{display:flex;align-items:center}
+.between{justify-content:space-between;gap:12px}
+.flex,.tools{gap:10px}
+header{background:#102f2b;color:#fff}
+header .wrap{min-height:72px;gap:36px}
+.mark{gap:10px;font:30px Georgia,serif;letter-spacing:-1px}
+nav{align-self:stretch;margin-right:auto;gap:28px}
+nav button{color:#c1cfca;align-self:stretch;font-weight:500;border-bottom:3px solid transparent;padding:4px 0 0}
+nav button:hover,nav .on{color:white;border-color:#edc270}
+#export{color:#f8e7c2;gap:7px;border:1px solid #5b746a;border-radius:7px;padding:8px 14px;font-weight:500;font-size:13px}
+#export:hover{background:#24453c}
+.mainTitle{padding:27px 0 21px}
+.mainTitle p{font-size:13px;color:var(--muted);margin-top:5px}
+.choice{padding:3px;gap:2px;background:#e7ebe6;display:inline-flex;border-radius:8px}
+.choice button{color:#58665f;font-size:12px;padding:6px 12px;white-space:nowrap;border-radius:6px;font-weight:600}
+.choice button.on{background:white;color:#143b33;box-shadow:0 1px 3px #243d301b}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;min-width:0;box-shadow:0 2px 3px #26373004}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{padding:18px 21px 14px}
+.card h2{font-size:16px}
+.flag{width:25px;height:25px;flex-shrink:0}
+.value{line-height:1.3;font-size:32px;font-weight:620;letter-spacing:-1.4px;margin:12px 0 0}
+.tick{gap:6px;font-size:12px;color:var(--muted);margin-top:3px}
+.pos,.neg{font-weight:600}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+.pill{border-radius:4px;background:#e6f3ee;padding:2px 6px;letter-spacing:.1px;font-size:12px}
+.neg.pill{background:#fbefec}
+.metrics{border-top:1px solid #edf0ed;margin-top:15px;padding-top:12px;display:flex;justify-content:space-between;gap:6px}
+.metrics span{font-weight:600;display:block;margin-top:2px}
+.metrics div:last-child{text-align:right}
+.caption{font-size:11.5px;color:var(--muted);margin-top:8px}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(305px,1fr);gap:16px;margin-top:16px}
+.chartPanel,.details{padding:20px 22px}
+select{font-weight:500;font-size:13px;padding:7px 24px 7px 11px;background:white;border:1px solid #d9e2db;border-radius:7px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0 10px;font-size:12.5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.plot{position:relative}
+.plot svg{display:block;overflow:visible;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:#122f2c;color:#fff;box-shadow:0 5px 20px #13282622;border-radius:9px;top:3px;padding:10px 13px;min-width:144px;font-size:12px;z-index:3}
+.tip div{display:flex;justify-content:space-between;gap:16px;margin-top:5px}
+.tip .dot{border:1px solid #fff9}
+.chartFoot{font-size:12px;color:var(--muted);margin-top:5px}
+.watch{padding:20px 20px 10px}
+.link{font-size:13px;font-weight:600;color:var(--green)}
+.watch .between{margin-bottom:7px}
+.brand{width:100%;min-height:63px;gap:12px;text-align:left;border-bottom:1px solid #edf0ec;padding:10px 0}
+.brand:last-child{border:0}
+.brand small,.brand strong{display:block}
+.brand strong{font-size:13.5px}
+.brand small{font-size:11.5px;margin-top:2px}
+.jewel{width:37px;height:37px;border-radius:50%;background:#faf4e7;color:#926029;flex-shrink:0;display:grid;place-items:center}
+.jewel svg{width:26px;height:26px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:13px;white-space:nowrap}
+th{font-weight:500;color:var(--muted);background:#f7f9f7;font-size:12px}
+td,th{padding:12px 16px;border-bottom:1px solid #edf0ec}
+td:first-child,th:first-child{text-align:left;padding-left:21px}
+tbody tr:hover,.sel{background:#f6f9f5}
+td:last-child,th:last-child{padding-right:21px}
+tbody tr:last-child td{border:0}
+.list{margin-top:16px;overflow:hidden}
+.listTitle{padding:17px 21px}
+.tableName{font-weight:600;text-align:left}
+.tableName small{display:block;font-weight:400}
+.tiny{font-size:11.5px;color:var(--muted)}
+section+section{margin-top:16px}
+.detailGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:25px;align-items:center}
+.details p{color:var(--muted);margin:10px 0;font-size:13px}
+.details .value{font-size:27px}
+.details h2{font-size:22px}
+.empty{min-height:140px;display:grid;place-items:center;background:#f7f8f6;border-radius:8px;color:var(--muted);padding:24px;text-align:center}
+.sourceLine{margin:14px 0;color:var(--muted);font-size:12px}
+footer{display:flex;justify-content:space-between;gap:14px;margin:20px 0 26px;color:var(--muted);font-size:12px}
+#history{max-height:480px}
+#history thead{position:sticky;top:0}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+#globalQuote{color:#edc270;font-size:13px;white-space:nowrap}
+#globalQuote span{color:#c1cfca;margin-right:10px;font-size:12px}
+#globalQuote:hover strong{text-decoration:underline;text-underline-offset:3px}
+.brandColumns{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px;gap:6px}
+.brandColumns>*:not(:first-child){text-align:right}
+.brandColumns .flex{gap:8px}
+.brandColumns.tiny{padding-top:7px}
+.brandPair{display:flex;gap:30px;margin:17px 0 10px}
+.brandPair .value{margin-top:0}
+.outlookLink{display:grid;grid-template-columns:1.12fr 1fr 1.3fr auto;align-items:center;padding:18px 21px;gap:12px;margin-top:16px}
+.outlookLink h2{margin-top:3px}
+.outlookLink h2 small{font-weight:400;letter-spacing:0}
+.outlookLink button{padding:10px 15px;border-radius:7px;background:#eaf3ed}
+.forecast{margin-top:0}
+.forecastControls{margin-bottom:15px;flex-wrap:wrap}
+.activeMAE{font-weight:650;color:#006e58}
+.forecastControls .choice button{min-width:35px}
+select{max-width:100%}
+@media(max-width:420px){.forecastControls .horizon {flex-wrap:wrap}.forecastControls .choice button{padding:6px 7px}}
+.horizon button{min-width:44px}
+.estimate{background:#123932;color:#fff;padding:24px;display:flex;flex-direction:column}
+.tag{padding:4px 9px;border-radius:5px;background:#ffffff12;font-size:11.5px;color:#e6f2eb}
+.estimate .value{font-size:42px;color:#f6d792}
+.estimate small,.estimate .tick,.errorSummary p{color:#c6d8d1}
+.range{margin:18px 0;padding-bottom:18px;border-bottom:1px solid #ffffff30}
+.range h2{margin-top:4px;font-size:20px}
+.errorSummary .between{font-size:13px;margin-top:7px}
+.errorSummary p{font-size:12px;margin:10px 0 16px}
+.estimate button{align-self:flex-start;color:#f6d792;margin-top:auto}
+.dash,.band{display:inline-block;width:14px;vertical-align:middle;margin-right:6px}
+.dash{border-bottom:2px dashed #a9690c}
+.band{height:10px;border-radius:2px;background:#f4dfb0}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+.sel td:first-child{box-shadow:inset 3px 0 #087b6b}
+@media(max-width:1120px){
+ #globalQuote span,.watch .jewel{display:none}
+ header .wrap{gap:22px}
+ .brandColumns{grid-template-columns:minmax(0,1fr) 61px 61px}
+ .brand strong{font-size:12.5px}
+ .outlookLink h2{font-size:16px}
+ .wrap{width:95%}.card{padding:15px}.value{font-size:28px}.metrics span{font-size:13px}
+ .watch{padding:18px 14px 6px}.brand{gap:8px}.chartPanel{padding:18px}
+ .dashboard{grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr)}
+ .tools{flex-wrap:wrap}.choice button{padding:6px 9px}.spark{width:82px}
+}
+@media(max-width:925px){
+ #globalQuote{display:none}
+ .watch .jewel{display:grid}
+ .outlookLink{grid-template-columns:1fr 1fr}
+ .brandColumns{grid-template-columns:minmax(0,1fr) 23% 23%}
+ .estimate{padding:20px}
+ nav{gap:20px}
+ .dashboard,.detailGrid{grid-template-columns:1fr}
+ .cards{gap:8px}.spark{display:none}.metrics{flex-wrap:wrap}
+ header .wrap{gap:22px}.brand{min-height:56px}.watch{padding:18px}
+ .card h2{font-size:14px}.card .flex{gap:6px}.flag{width:19px;height:19px}
+}
+@media(max-width:735px){
+ header .wrap{flex-wrap:wrap;gap:0;padding-top:11px}.wrap{width:93%}
+ nav{order:3;width:100%;height:46px;gap:24px}h1{font-size:30px}
+ .cards,.info{grid-template-columns:1fr}.spark{display:block;width:120px}
+ .mainTitle,.listTitle,.chartTitle{flex-wrap:wrap}.mainTitle{padding:19px 0 15px}
+ .chartPanel{padding:14px}.value{font-size:26px;margin-top:6px}
+ .metrics{margin-top:9px;padding-top:8px}.caption{margin-top:5px}
+ .legend{gap:10px}.card h2{font-size:16px}.tools{gap:6px}.card{padding:13px 16px}
+ .listTitle{padding:14px}.mainTitle .choice button{padding:6px 8px}
+ footer{flex-direction:column}
+ td,th{padding:10px 13px}.chartFoot{font-size:11px}.details{padding:16px}
+}
+@media(max-width:735px){
+ header .wrap{gap:0}
+ nav{justify-content:space-between;gap:8px;font-size:13px}
+ .horizon{width:100%;justify-content:space-between}
+ .brandColumns{grid-template-columns:minmax(0,1fr) 62px 62px}
+ .outlookLink{padding:15px}
+ .outlookLink h2{font-size:15px}
+ .outlookLink div:nth-child(3){grid-column:1/-1}
+ .outlookLink button{grid-column:1/-1}
+ .forecast .chartTitle{gap:10px}
+ .chartTitle select{padding-right:5px}
+}
+@media(max-width:430px){
+ .watch .jewel{display:none}
+ .brandColumns{gap:3px}
+ .estimate .value{font-size:36px}
+ .brandColumns .flex{gap:0}
+ .choice button{padding:6px 8px}
+ nav{font-size:12px}
+ .outlookLink{grid-template-columns:1fr}
+ .mainTitle .choice button{padding:6px}
+ .horizon button{min-width:36px}
+ .details .flex{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap between">
+<div class="mark"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#e9bf70" d="M12 15 16 5h7l4 10zM2 28l4-10h8l4 10zm18 0 4-10h8l4 10z"/><path fill="#ffe5a3" d="M12 15 16 5h2l-1 10zM2 28l4-10h2L7 28zm18 0 4-10h2l-1 10z"/></svg>Aurum</div>
+<nav aria-label="Dashboard"><button data-tab="markets">Markets</button><button data-tab="brands">Brands</button><button data-tab="forecast">Forecast</button><button data-tab="data">Data &amp; sources</button></nav>
+<button id="globalQuote" data-tab="forecast"></button>
+<button id="export" class="flex"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Export CSV</button>
+</div></header>
+<div id="notice" style="text-align:center;padding:10px;background:#fee9b2;color:#482f08;font-weight:600"></div>
+<main class="wrap" id="main"></main>
+<script>
+const observations = /*OBSERVATIONS*/[]
+const research = /*FORECAST*/{}
+</script>
+
+<script>
+"use strict"
+const $ = id => document.getElementById(id)
+const main = $('main')
+const selected = {tab:'markets',mode:'compare',period:'30',currency:'local',region:'All',brand:'chowsangsang',series:'sge',asof:'latest',horizon:'5',history:'60',forecastMode:'outlook',window:'full'}
+$('notice').textContent=research.demo?'Synthetic demo · All prices, brand quotes and forecasts are fictional · Offline':'Local snapshot · Check dates and sources · Research only'
+const series = {}
+for (const record of observations) (series[record.series] ||= []).push(record)
+for (const history of Object.values(series)) history.sort((a,b)=>a.date.localeCompare(b.date))
+const last = key => series[key]?.at(-1)
+if(!series.sge) selected.series=Object.keys(series)[0]
+if(!['tanaka','sge','bochk'].some(k=>series[k]?.length>=2) && series.xauusd) selected.mode='xauusd'
+const newest = observations.reduce((a,b) => a.date > b.date ? a : b).date
+const asDate = s => new Date(s+'T00:00:00Z')
+const dateText = (s,full=false) => asDate(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:full?'numeric':undefined,timeZone:'UTC'})
+const fmt = (v,n=2) => Number.isFinite(v) ? v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}) : '—'
+const pct = v => !Number.isFinite(v)?'—':(v>0?'+':'')+fmt(v)+'%'
+const mid = r => r.close ?? (r.ask+r.bid)/2
+const tael = 37.429
+const troy = 31.1034768
+const currencies = {JP:'JPY',HK:'HKD',CN:'CNY'}
+const regions = {JP:'Japan',HK:'Hong Kong',CN:'Mainland China'}
+const books = {
+ tanaka:{region:'JP',color:'#b4771b',title:'TANAKA',type:'Retail midpoint',unit:'JPY / g'},
+ bochk:{region:'HK',color:'#087b6b',title:'BOCHK',type:'9999 bar midpoint',unit:'HKD / tael'},
+ sge:{region:'CN',color:'#5867bf',title:'SGE',type:'Au99.99 close',unit:'CNY / g'}
+}
+const brands = {
+ tanaka:{name:'TANAKA',region:'JP',item:'Gold bullion',unit:'JPY / g',icon:'bar',note:'Tax-inclusive retail and purchase quotes per gram of bullion at 09:30 JST. Transaction fees depend on weight.'},
+ china_gold:{name:'China Gold',region:'CN',item:'中国黄金 · Investment bar',icon:'bar',note:'Retail and buyback rates for China Gold investment bars. Quotes are indicative and exclude any additional fees or eligibility requirements.'},
+ mikimoto:{name:'MIKIMOTO',region:'JP',item:'Akoya pearl earrings',icon:'pearl',note:'PE-1751PK · 18K yellow gold and Akoya pearls. Tax-inclusive online price for the pair. The date is the observation date.'},
+ ginza:{name:'GINZA TANAKA',region:'JP',item:'24K necklace · 60 cm',icon:'necklace',note:'65NGHR06JM000000 · approximately 5.2 g, 60 cm. Tax-inclusive price for the finished necklace, observed on the date shown.'},
+ chowsangsang:{name:'Chow Sang Sang',region:'HK',item:'999.9 gold jewellery',icon:'ring'},
+ chowtaifook:{name:'Chow Tai Fook',region:'HK',item:'999.9 gold jewellery',icon:'pendant'},
+ chj:{name:'CHJ',region:'CN',item:'潮宏基 · Fine gold',icon:'flower'},
+ css_cn:{name:'Chow Sang Sang',region:'CN',item:'周生生 · Fine gold',icon:'ring'},
+ ctf_cn:{name:'Chow Tai Fook',region:'CN',item:'周大福 · Fine gold',icon:'pendant'},
+ lukfook:{name:'Lukfook',region:'CN',item:'六福 · 999 gold',icon:'necklace'},
+ laofengxiang:{name:'Lao Feng Xiang',region:'CN',item:'老凤祥 · Fine gold',icon:'flower'}
+}
+const symbols = {
+ bar:'<path d="M2 16l3-6 10-5 4 1 3 6-10 6H2zM5 10h7l7-4m-7 4v8m-3-5H6"/>',
+ pearl:'<path d="M4 6a3 3 0 1 1 3 3v5m7-8a3 3 0 1 1 3 3v5"/><circle cx="7" cy="17" r="3.3"/><circle cx="17" cy="17" r="3.3"/>',
+ necklace:'<path d="M2 2Q12 34 22 2M5 2Q12 28 19 2"/><circle cx="12" cy="19" r="2"/>',
+ ring:'<circle cx="12" cy="14" r="7.5"/><path d="M7 5l2-3h6l2 3-5 5zM7 5h10"/>',
+ pendant:'<path d="M3 2l8 8m10-8-8 8M12 9l6 6-6 7-6-7zM12 12l3 3-3 4-3-4z"/>',
+ flower:'<path d="M12 8C6 0 0 10 8 12c-8 5 0 11 4 4 5 7 11 0 4-4 8-5 0-11-4-4z"/><circle cx="12" cy="12" r="2"/>'
+}
+function jewel(key){
+ return `<span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">${symbols[brands[key].icon]}</svg></span>`
+}
+function flag(region){
+ let art='<circle cx="12" cy="12" r="11.5" fill="#fff" stroke="#dededb"/><circle cx="12" cy="12" r="5.6" fill="#c50036"/>'
+ if(region==='HK') art='<circle cx="12" cy="12" r="12" fill="#d72d34"/>'+Array.from({length:5},(_,i)=>`<path d="M12 12Q7 5 15 4C11 7 17 9 12 12" fill="white" transform="rotate(${i*72} 12 12)"/>`).join('')
+ if(region==='CN') art='<circle cx="12" cy="12" r="12" fill="#dc3731"/><path d="m7 5 1 3h3L8.6 10l1 3L7 11l-2.6 2 1-3L3 8h3zM12 4h1.4v1.4H12zm3.4 2.5h1.4v1.4h-1.4zm0 3.7h1.4v1.4h-1.4zM12 13h1.4v1.4H12z" fill="#ffe25a"/>'
+ return `<svg class="flag" viewBox="0 0 24 24" aria-hidden="true">${art}</svg>`
+}
+function choice(key,options){
+ return `<div class="choice">${Object.entries(options).map(([v,title])=>`<button data-choice="${key}" data-value="${v}" class="${selected[key]===v?'on':''}" aria-pressed="${selected[key]===v}">${title}</button>`).join('')}</div>`
+}
+function options(key,labels,title){
+ return `<select aria-label="${title}" data-choice="${key}">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${selected[key]===k?'selected':''}>${v}</option>`).join('')}</select>`
+}
+const externalIcon='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M2 10L10 2M3 2h7v7"/></svg>'
+function source(row,label='Source'){
+ if(research.demo)return '<span>Synthetic</span>'
+ if(!row.source)return '<span>Local</span>'
+ return `<a href="${row.source.replaceAll('&','&amp;')}" target="_blank" rel="noopener noreferrer">${label} ${externalIcon}</a>`
+}
+function factor(key,date){
+ if(key==='xauusd') return {ratio:1}
+ const region=books[key]?.region || 'CN'
+ const base=region==='HK'?1/tael:1
+ if(selected.currency==='local') return {ratio:base}
+ const fx=series['fx_'+currencies[region].toLowerCase()]?.findLast(row=>row.date<=date)
+ if(!fx||asDate(date)-asDate(fx.date)>7*86400000) return {}
+ return {ratio:base*troy/fx.close,fx:fx.date}
+}
+const displayUnit = k => k==='xauusd'||selected.currency==='usd'?'USD / troy oz':currencies[books[k].region]+' / g'
+function spark(key){
+ const values=series[key].slice(-18).map(r=>mid(r)*factor(key,r.date).ratio)
+ if(values.length<2||values.some(v=>!Number.isFinite(v)))return ''
+ const min=Math.min(...values),range=Math.max(...values)-min||1
+ const points=values.map((p,i)=>[i/(values.length-1)*110,39-(p-min)*34/range].join(',')).join(' ')
+ const color=books[key].color
+ return `<svg class="spark" width="111" height="48" viewBox="0 0 110 48" role="img" aria-label="Last 18 prices in the selected unit"><defs><linearGradient id="shade${key}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".19"/><stop offset="1" stop-color="${color}" stop-opacity=".01"/></linearGradient></defs><polygon points="0,48 ${points} 110,48" fill="url(#shade${key})"/><polyline points="${points}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/></svg>`
+}
+function card(key){
+ const item=books[key], row=last(key), prev=series[key]?.at(-2)
+ if(!row)return `<article class="card panel"><h2>${regions[item.region]}</h2><p>No ${item.title} observations</p></article>`
+ const quote=key==='sge'?(last('ccb')||{date:row.date,time:''}):row
+ const f=factor(key,row.date),q=factor(key,quote.date)
+ const change=!prev?NaN:(mid(row)*f.ratio/(mid(prev)*factor(key,prev.date).ratio)-1)*100
+ const stamp=r=>dateText(r.date)+(r.time?' · '+r.time.slice(0,5):'')
+ const fx=f.fx?' · FX '+dateText(f.fx):''
+ const bank=key==='sge'?'CCB ':''
+ return `<article class="card panel">
+ <div class="between"><div class="flex">${flag(item.region)}<h2>${regions[item.region]}</h2></div><small>${displayUnit(key)}</small></div>
+ <div class="between"><div><div class="value">${fmt(mid(row)*f.ratio)}</div>
+ <div class="tick"><span class="pill ${change<0?'neg':'pos'}">${pct(change)}</span> ${dateText(row.date)}</div></div>${spark(key)}</div>
+ <div class="caption">${item.title} · ${item.type} · ${row.time.slice(0,5)||'Daily'}${fx}</div>
+ <div class="metrics"><div><small>${bank}Bid</small><span>${fmt(quote.bid*q.ratio)}</span></div>
+ <div><small>${bank}Ask</small><span>${fmt(quote.ask*q.ratio)}</span></div>
+ <div><small>Spread</small><span>${fmt((quote.ask-quote.bid)/mid(quote)*10000,1)} bp</span></div></div>
+ ${key==='sge'?`<div class="caption">CCB account gold · ${last('ccb')?stamp(quote):'unavailable'}${q.fx?' · FX '+dateText(q.fx):''}</div>`:''}</article>`
+}
+function brandPrice(key,field='ask',row=last(key)){
+ if(row[field]===undefined)return '—'
+ const region=brands[key].region
+ return fmt(row[field]/(region==='HK'?tael:1),region==='JP'?0:2)
+}
+function brandUnit(key){
+ const b=brands[key]
+ return b.unit || currencies[b.region]+(b.region==='JP'?' / item':' / g')
+}
+function watch(){
+ return `<aside class="panel watch"><div class="between"><h2>Brand watch</h2><button class="link" data-tab="brands">View all →</button></div>
+ <div class="brandColumns tiny"><span>Dealer & date</span><span>Buyback</span><span>Retail</span></div>
+ ${['tanaka','chowsangsang','chowtaifook','china_gold','laofengxiang'].filter(k=>series[k]).map(key=>`<button class="brand brandColumns" data-brand="${key}">
+ <span class="flex">${jewel(key)}<span><strong>${brands[key].name}</strong><small>${dateText(last(key).date)} · ${brandUnit(key)}</small></span></span>
+ <strong>${brandPrice(key,'bid')}</strong><strong>${brandPrice(key)}</strong></button>`).join('')}
+ <p class="sourceLine">Dealer prices in local currency. Select a row for the product, price history and source.</p></aside>`
+}
+function markets(){
+ const model=research.models?.[selected.window]
+ const spot=last('xauusd')
+ const modes={compare:'Compare markets',tanaka:'Japan · TANAKA',bochk:'Hong Kong · BOCHK',sge:'Shanghai · Au99.99',xauusd:'International · spot'}
+ const s=last('sge')
+ main.innerHTML=`<div class="mainTitle between"><div><h1>East Asian gold</h1><p>Snapshot through ${dateText(newest,true)} · Changes from the previous observation</p></div>
+ ${choice('currency',{local:'Local / gram',usd:'USD / troy oz'})}</div>
+ <div class="cards">${Object.keys(books).map(card).join('')}</div>
+ <div class="dashboard">
+ <section class="panel chartPanel"><div class="between chartTitle"><h2>Price trends</h2><div class="tools">
+ ${options('mode',modes,'Chart series')}${choice('period',{'7':'7D','14':'14D','30':'30D','all':'All'})}</div></div>
+ <div class="legend" id="legend"></div><div class="plot" id="plot"></div><p class="chartFoot" id="chartNote"></p></section>
+ ${watch()}</div>
+ ${model?`<section class="panel outlookLink">
+ <div><small>International spot · ${dateText(spot.date)} close</small><h2>$${fmt(spot.close)} <small>USD / troy oz</small></h2></div>
+ <div><small>5-session ${model.name} · ${selected.window==='full'?'full history':research.recent+' closes'}</small><h2>$${fmt(model.path[4].forecast)}</h2></div>
+ <div><small>95% prediction interval</small><h2>$${fmt(model.path[4].lower)} – $${fmt(model.path[4].upper)}</h2></div>
+ <button data-tab="forecast" class="link">Explore forecast →</button></section>`:`<p>${research.warning}</p>`}
+ ${s?`<section class="list panel"><div class="between listTitle"><h2>Shanghai Gold Exchange</h2><button class="link" data-series="sge">Trading history →</button></div>
+ <div class="scroll"><table><thead><tr><th>Au99.99 · CNY/g</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume (kg)</th><th>Report</th></tr></thead>
+ <tbody><tr><td>${dateText(s.date,true)}</td>${['open','high','low','close','volume_kg'].map(k=>`<td>${fmt(s[k])}</td>`).join('')}<td>${source(s,'SGE')}</td></tr></tbody></table></div></section>`:''}
+ <footer><span>Japan uses tax-inclusive retail prices. Hong Kong uses a 1-tael gold bar. Mainland bids and asks come from CCB, separate from the SGE close.</span><button data-tab="data" class="link">Methodology</button></footer>`
+}
+function plot(dates,lines,candles=[],height=270,path=[]){
+ const host=$('plot')
+ if (dates.length<2) {
+   host.innerHTML='<div class="empty">At least two dated observations are needed for a trend.</div>'
+   return
+ }
+ const width=host.clientWidth, left=56, right=14, top=12, bottom=height-32
+ if(width<=left+right)return
+ const split=dates.length-1
+ const future=path.length>0
+ if(future)dates=dates.concat(path.map(p=>p.session))
+ const multiYear=dates[0].slice(0,4)!==dates[split].slice(0,4)&&asDate(dates[split])-asDate(dates[0])>180*86400000
+ const label=(i,full=false)=>{
+   if(i>split)return (full?'Session +':'+')+dates[i]
+   if(multiYear&&!full)return asDate(dates[i]).toLocaleDateString('en-GB',{month:'short',year:'2-digit',timeZone:'UTC'})
+   return dateText(dates[i],full)
+ }
+ const times=dates.map((d,i)=>future?i:asDate(d).getTime())
+ const duration=times.at(-1)-times[0]
+ const span=width-left-right
+ const x=i=>left+(times[i]-times[0])/duration*span
+ const values=lines.flatMap(line=>line.values).concat(candles.flatMap(c=>[c.high,c.low]),path.flatMap(p=>[p.lower,p.upper]))
+ const min=Math.min(...values),max=Math.max(...values)
+ const border=(max-min)*.11 || min*.003
+ const low=min-border,high=max+border
+ const y=v=>top+(high-v)/(high-low)*(bottom-top)
+ const gridCount=height<210?3:5
+ const parts=[]
+ for(let i=0;i<=gridCount;i++){
+   const v=low+(high-low)*i/gridCount
+   parts.push(`<path d="M${left} ${y(v)}H${width-right}" stroke="#e3e9e3" stroke-dasharray="4 4"/>
+   <text x="${left-9}" y="${y(v)+4}" text-anchor="end">${fmt(v,high-low<2?2:high-low<25?1:0)}</text>`)
+ }
+ if(future){
+   const start=lines[0].values.at(-1)
+   const points=key=>path.map((p,i)=>x(split+1+i)+','+y(p[key]))
+   const origin=x(split)+','+y(start)
+   parts.push(`<rect x="${x(split)}" y="${top}" width="${x(dates.length-1)-x(split)}" height="${bottom-top}" fill="#fcf6e8" opacity=".7"/>
+   <polygon points="${[origin,...points('upper'),...points('lower').reverse()].join(' ')}" fill="#e4b357" opacity=".31"/>
+   <path d="M${x(split)} ${top}V${bottom}" stroke="#9a7c40" stroke-dasharray="3 4"/>
+   <polyline points="${[origin,...points('forecast')].join(' ')}" fill="none" stroke="#a9690c" stroke-width="2.5" stroke-dasharray="5 4"/>
+   <circle cx="${x(dates.length-1)}" cy="${y(path.at(-1).forecast)}" r="4" stroke="white" stroke-width="1.4" fill="#a9690c"/>`)
+ }
+ let previousTick=-Infinity
+ for(let j=0;j<dates.length;j++){
+   const final=j===dates.length-1
+   if(!final&&(x(j)-previousTick<74||x(dates.length-1)-x(j)<74))continue
+   parts.push(`<text x="${x(j)}" y="${height-5}" text-anchor="${final?'end':'middle'}">${label(j)}</text>`)
+   previousTick=x(j)
+ }
+ if(candles.length){
+   const barWidth=Math.min(16,(width-left-right)*86400000/duration*.55)
+   candles.forEach((p,i)=>{
+     const color=p.close>=p.open?'#087b6b':'#c44f42'
+     parts.push(`<path d="M${x(i)} ${y(p.high)}V${y(p.low)}" stroke="${color}" stroke-width="1.5"/>
+        <rect x="${x(i)-barWidth/2}" width="${barWidth}" y="${y(Math.max(p.open,p.close))}" height="${Math.max(1,Math.abs(y(p.open)-y(p.close)))}" fill="${color}" rx="1"/>`)
+   })
+ }else{
+   for (const line of lines){
+     const points=line.values.map((v,i)=>`${x(i)},${y(v)}`).join(' ')
+     if(dates.length<12){
+        line.values.forEach((v,i)=>parts.push(`<circle cx="${x(i)}" cy="${y(v)}" r="3.4" fill="${line.color}"/>`))
+     }
+     parts.push(`<polyline points="${points}" fill="none" stroke="${line.color}" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>
+       <circle cx="${x(line.values.length-1)}" cy="${y(line.values.at(-1))}" fill="${line.color}" r="4" stroke="white" stroke-width="1.5"/>`)
+   }
+ }
+ host.innerHTML=`<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" font-size="11" fill="#667773" role="img" tabindex="0" aria-label="Prices from ${label(0,true)} to ${label(dates.length-1,true)}. Use arrow keys to inspect dates.">${parts.join('')}<g id="cursor"></g></svg><div hidden class="tip" id="tip" aria-live="polite"></div>`
+ const svg=host.querySelector('svg'),tip=$('tip')
+ let current=dates.length-1
+ function inspect(i){
+    current=Math.max(0,Math.min(dates.length-1,i))
+    const px=x(current)
+const predicted=path[current-split-1]
+    const dots=predicted?[{color:'#a9690c',value:predicted.forecast}]:lines.map(l=>({color:l.color,value:l.values[current]}))
+    $('cursor').innerHTML=`<path d="M${px} ${top}V${bottom}" stroke="#889992" stroke-dasharray="3 3"/>`+
+      dots.map(l=>`<circle cx="${px}" cy="${y(l.value)}" r="4.3" fill="${l.color}" stroke="#fff" stroke-width="2"/>`).join('')
+    let rows
+    if(predicted)rows=[['Forecast',predicted.forecast],['Lower 95%',predicted.lower],['Upper 95%',predicted.upper]]
+    else if(candles.length)rows=['Open','High','Low','Close','Volume (kg)'].map((label,j)=>[label,candles[current][['open','high','low','close','volume_kg'][j]]]).filter(([,v])=>v!==undefined)
+    else rows=lines.map(l=>[`<span><i class="dot" style="background:${l.color}"></i>${l.label}</span>`,l.values[current]])
+    tip.innerHTML=`<strong>${label(current,true)}</strong>`+rows.map(([k,v])=>`<div>${k}<b>${fmt(v)}</b></div>`).join('')
+    tip.hidden=false
+    tip.style.left=Math.max(0,px+tip.offsetWidth+18<width?px+12:px-tip.offsetWidth-12)+'px'
+ }
+ function clear(){tip.hidden=true;$('cursor').replaceChildren()}
+ svg.onpointermove=svg.onpointerdown=e=>{
+    const px=e.clientX-svg.getBoundingClientRect().left
+    const closest=dates.reduce((best,_,i)=>Math.abs(px-x(i))<Math.abs(px-x(best))?i:best,0)
+    inspect(closest)
+ }
+ svg.onpointerleave=svg.onblur=clear
+ svg.onfocus=()=>inspect(current)
+ svg.onkeydown=e=>{
+    if(e.key==='Escape')clear()
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){
+       e.preventDefault()
+       inspect(current+(e.key==='ArrowLeft'?-1:1))
+    }
+ }
+}
+function interval(rows){
+ if(selected.period==='all'||!rows.length)return rows
+ const cutoff=asDate(rows.at(-1).date)-(Number(selected.period)-1)*86400000
+ return rows.filter(p=>asDate(p.date)>=cutoff)
+}
+function legend(lines){
+ $('legend').innerHTML=lines.map(l=>`<span><i class="dot" style="background:${l.color}"></i>${l.label}</span>`).join('')
+}
+function marketChart(){
+ const key=selected.mode
+ if(key==='compare'){
+    const keys=Object.keys(books).filter(k=>series[k]?.length>=2)
+    const maps=keys.map(k=>new Map((series[k]||[]).map(p=>[p.date,mid(p)*factor(k,p.date).ratio])))
+    const rows=interval((series[keys[0]]||[]).filter(p=>maps.every(m=>Number.isFinite(m.get(p.date)))))
+    if(rows.length<2){
+      $('chartNote').textContent='Select a longer range or add observations. A trend requires at least two shared dates.'
+      return plot([],[])
+    }
+    const lines=keys.map((k,i)=>{
+       const points=rows.map(p=>maps[i].get(p.date))
+       return {color:books[k].color,label:regions[books[k].region],values:points.map(v=>100*v/points[0])}
+    })
+    legend(lines)
+    plot(rows.map(p=>p.date),lines)
+    $('chartNote').textContent=`Indexed to 100 on ${dateText(rows[0].date)} · ${rows.length} common dates through ${dateText(rows.at(-1).date)} · ${selected.currency==='local'?'Local currencies':'USD, latest available FX rates'}`
+    return
+ }
+ const ohlc=key==='sge'||key==='xauusd'
+ const rows=interval((series[key]||[]).map(p=>{
+    const ratio=factor(key,p.date).ratio
+    const obj={date:p.date,volume_kg:p.volume_kg}
+    for(const k of ['bid','ask','open','high','low','close'])obj[k]=p[k]*ratio
+    return obj
+ }).filter(p=>Number.isFinite(ohlc?p.close:p.ask)))
+ const longSpot=key==='xauusd'&&rows.length>260
+ const lines=longSpot?[{color:'#087b6b',label:'Daily close',values:rows.map(p=>p.close)}]:ohlc?[{color:'#087b6b',label:'Up session'},{color:'#c44f42',label:'Down session'}]:
+   [{color:'#087b6b',label:'Bid',values:rows.map(p=>p.bid)},{color:'#b4771b',label:'Ask',values:rows.map(p=>p.ask)}]
+ legend(lines)
+ plot(rows.map(p=>p.date),ohlc&&!longSpot?[]:lines,ohlc&&!longSpot?rows:[])
+ $('chartNote').textContent=`${displayUnit(key)} · ${rows.length} observations · ${key==='sge'?'Open, high, low, close and volume':key==='xauusd'?'Indicative international spot prices':'Dealer buying and selling prices'}`
+}
+function brandView(){
+ const keys=Object.keys(brands).filter(k=>series[k]&&(selected.region==='All'||brands[k].region===selected.region))
+ const dates=[...new Set(keys.flatMap(k=>series[k].map(r=>r.date)))].sort().reverse()
+ const picker={latest:'Latest per brand',...Object.fromEntries(dates.map(d=>[d,dateText(d,true)]))}
+ const quotes=Object.fromEntries(keys.map(k=>[k,selected.asof==='latest'?last(k):series[k].find(r=>r.date===selected.asof)]))
+ const filtered=keys.filter(k=>quotes[k])
+ if(!filtered.length){
+    main.innerHTML=choice('region',{All:'All',JP:'Japan',HK:'Hong Kong',CN:'Mainland China'})+'<p>No brand quotes for this selection.</p>'
+    return
+ }
+ if(!filtered.includes(selected.brand))selected.brand=filtered[0]
+ const k=selected.brand,b=brands[k],quote=quotes[k]
+ const note=b.note || (b.region==='HK'?'Enter Hong Kong prices in HKD per tael. The figures here use 37.429 g per tael. Commission, workmanship and buyback conditions can affect the final amount.':'Compare retail quotes in CNY per gram. Workmanship and fees may vary by product.')
+ main.innerHTML=`<div class="mainTitle between"><div><h1>Brand prices</h1><p>Compare retail and buyback prices for bullion, jewellery and finished pieces.</p></div>
+ ${choice('region',{All:'All',JP:'Japan',HK:'Hong Kong',CN:'Mainland China'})}</div>
+ <section class="details panel detailGrid">
+ <div><div class="flex">${jewel(k)}<h2>${b.name}</h2></div>
+ <div class="brandPair"><div><small>Retail · ${brandUnit(k)}</small><div class="value">${brandPrice(k,'ask',quote)}</div></div>
+ ${quote.bid?`<div><small>Buyback</small><div class="value">${brandPrice(k,'bid',quote)}</div></div>`:''}</div>
+ <strong>${b.item} · ${dateText(quote.date,true)}</strong>
+ <p>${note}</p>
+ <div class="flex">${source(quote)}
+ <button class="link" data-series="${k}">All records →</button></div></div>
+ <div><div class="legend" id="legend"></div><div class="plot" id="plot"></div></div></section>
+ <section class="panel list"><div class="between listTitle"><div><h2>Daily quotes</h2><small>${filtered.length} listings · ${selected.asof==='latest'?'Latest date for each product':'Only quotes published on this date'}</small></div>
+ <div class="tools">${options('asof',picker,'Brand quote date')}<button class="link" id="brandExport">Export quotes ↓</button></div></div>
+ <div class="scroll"><table><thead><tr><th>Brand</th><th>Market</th><th>Product</th><th>Unit</th><th>Buyback</th><th>Retail</th><th>As of</th><th>Source</th></tr></thead>
+ <tbody>${filtered.map(id=>{
+    const item=brands[id],r=quotes[id]
+    return `<tr class="${id===k?'sel':''}" data-brand="${id}" style="cursor:pointer"><td><button class="tableName">${item.name}</button></td><td>${regions[item.region]}</td><td>${item.item}</td><td>${brandUnit(id)}</td><td>${brandPrice(id,'bid',r)}</td><td><strong>${brandPrice(id,'ask',r)}</strong></td><td>${dateText(r.date,true)}</td><td>${source(r)}</td></tr>`
+ }).join('')}</tbody></table></div></section>
+ <p class="sourceLine">A dash means the source supplies no buyback price. Prices per item include design and workmanship. Select a row to see its history through the chosen date.</p>`
+ $('brandExport').onclick=()=>{
+   const records=filtered.map(id=>{
+     const item=brands[id],r=quotes[id],scale=item.region==='HK'?tael:1
+     return {date:r.date,market:regions[item.region],brand:item.name,product:item.item,unit:brandUnit(id),
+             buyback:r.bid?+(r.bid/scale).toFixed(2):'',retail:+(r.ask/scale).toFixed(2),source:r.source}
+   })
+   download(records,'brands-'+selected.region,Object.keys(records[0]),selected.asof)
+ }
+}
+function brandChart(){
+ const key=selected.brand, rows=series[key].filter(r=>selected.asof==='latest'||r.date<=selected.asof)
+ const scale=brands[key].region==='HK'?tael:1
+ const lines=[{color:'#b4771b',label:'Retail · '+brandUnit(key),values:rows.map(r=>r.ask/scale)}]
+ if(rows[0].bid)lines.push({color:'#087b6b',label:'Buyback',values:rows.map(r=>r.bid/scale)})
+ legend(lines)
+ if(rows.length===1){
+   $('plot').innerHTML=`<div class="empty">One quote on ${dateText(rows[0].date,true)}. A trend needs another date.</div>`
+   return
+ }
+ plot(rows.map(p=>p.date),lines,[],190)
+}
+function performanceStats(horizon,model){
+ const trials=model.tests[horizon],n=trials.length
+ const mean=fn=>trials.reduce((total,r)=>total+fn(r),0)/n
+ return {
+  mae:mean(r=>Math.abs(r.actual-r.forecast)),
+  baseline:mean(r=>Math.abs(r.actual-r.baseline)),
+  rmse:Math.sqrt(mean(r=>(r.actual-r.forecast)**2)),
+  coverage:mean(r=>Number(r.actual>=r.lower&&r.actual<=r.upper))*100
+ }
+}
+function trainingWindow(){
+ return selected.window==='full'?series.xauusd:series.xauusd.slice(-research.recent)
+}
+function forecastView(){
+ if(!research.models){main.textContent=research.warning;return}
+ const model=research.models?.[selected.window]
+ const horizon=+selected.horizon,rows=trainingWindow(),now=last('xauusd')
+ const point=model.path[horizon-1],trials=model.tests[horizon],score=performanceStats(horizon,model)
+ const diff=(point.forecast/now.close-1)*100
+ const forward=selected.forecastMode==='outlook'
+ const errorDiff=score.mae-score.baseline
+ const dollars=v=>'$'+fmt(v)
+ main.innerHTML=`<div class="mainTitle"><div><h1>International gold forecast</h1>
+ <p>XAU/USD · USD per troy ounce · ${fmt(rows.length,0)} closes · ${dateText(rows[0].date,true)} – ${dateText(now.date,true)}</p></div></div>
+ <div class="between forecastControls">
+ <div class="flex horizon"><small>Training history</small>${choice('window',{full:'Full history',recent:'Last '+research.recent+' closes'})}</div>
+ <div class="flex horizon"><small>Sessions ahead</small>${choice('horizon',{1:'1',5:'5',10:'10',20:'20'})}</div></div>
+ <div class="dashboard forecast">
+ <section class="panel chartPanel">
+ <div class="between chartTitle">${choice('forecastMode',{outlook:'Price outlook',backtest:'Backtest'})}
+ ${forward?options('history',{20:'Show 20',60:'Show 60',120:'Show 120',all:'Show all'},'History shown'):`<small>${horizon}-session forecasts · ${trials.length} targets</small>`}</div>
+ <div class="legend" id="legend"></div><div class="plot" id="plot"></div>
+ <div class="chartFoot">${forward?'The dashed line shows the median forecast. The shaded area shows the 95% prediction interval. Steps count trading sessions.':'Each forecast uses only data available at its origin. The chart places estimates on the date of the observed close.'}</div>
+ </section>
+ <aside class="panel estimate">
+ <div class="between"><span>${horizon}-session estimate</span><span class="tag">${model.name}</span></div>
+ <div class="value">${dollars(point.forecast)}</div>
+ <div class="tick">${pct(diff)} from the latest close of ${dollars(now.close)}</div>
+ <div class="range"><small>95% prediction interval</small><h2>${dollars(point.lower)} – ${dollars(point.upper)}</h2></div>
+ <div class="errorSummary"><strong>Mean absolute error</strong>
+ <div class="between"><span>ARIMA</span><b>${dollars(score.mae)}</b></div>
+ <div class="between"><span>Last close</span><b>${dollars(score.baseline)}</b></div>
+ <p>${errorDiff===0?'The two methods tied.':`ARIMA’s average error was ${dollars(Math.abs(errorDiff))} ${errorDiff<0?'lower':'higher'} across ${trials.length} historical targets.`}</p></div>
+ <button class="link" id="downloadModel">${forward?'Export forecast':'Export backtest'} ↓</button>
+ </aside></div>
+ <section class="list panel"><div class="between listTitle"><div><h2>Forecast and backtest by horizon</h2>
+ <small>${selected.window==='full'?'Full history':'Last '+research.recent+' closes'} · ${trials.length} test dates from ${dateText(trials[0].date,true)} to ${dateText(now.date,true)} · Errors in USD per troy ounce</small></div>
+ <button class="link" data-series="xauusd">Spot history →</button></div>
+ <div class="scroll"><table><thead><tr><th>Sessions ahead</th><th>Forecast</th><th>95% interval</th><th>Full history MAE</th><th>${research.recent} closes MAE</th><th>Last close MAE</th><th>ARIMA RMSE</th><th>95% coverage</th></tr></thead>
+ <tbody>${Object.keys(model.tests).map(h=>{
+   const f=model.path[h-1],metrics=performanceStats(h,model)
+   return `<tr class="${h===selected.horizon?'sel':''}"><td><button data-choice="horizon" data-value="${h}" class="link">${h} ${+h===1?'session':'sessions'}</button></td>
+   <td><strong>${dollars(f.forecast)}</strong></td><td>${dollars(f.lower)} – ${dollars(f.upper)}</td>
+   ${['full','recent'].map(w=>`<td class="${w===selected.window?'activeMAE':''}">${fmt(performanceStats(h,research.models[w]).mae)}</td>`).join('')}<td>${fmt(metrics.baseline)}</td><td>${fmt(metrics.rmse)}</td><td>${fmt(metrics.coverage,1)}%</td></tr>`
+ }).join('')}</tbody></table></div></section>
+ <div class="info"><article class="panel details"><h2>Model and data</h2>
+ <p>${model.name} with drift uses the previous five log returns and five past forecast errors. Each step represents one daily observation. The model uses XAU/USD closes from ${dateText(rows[0].date,true)}, excluding flat bars and the current UTC day.</p>
+ <p>SilverTrade quotes remain a separate reference series because publishers may use different closing times. The model excludes regional prices and currency conversions.</p>
+ <p>Estimates are medians in USD after reversing the log transform. The 95% prediction intervals assume normally distributed shocks and fixed fitted parameters. Sudden shifts in volatility can take prices outside the band.</p></article>
+ <article class="panel details"><h2>How to read the backtest</h2>
+ <p>Both windows use the same test dates. At each forecast origin, the model refits on the closes from the selected start date through that origin. The baseline keeps the last known price unchanged. Only the MAE columns compare both training windows. MAE is the average absolute error. RMSE gives more weight to large misses. Lower values indicate smaller errors.</p>
+ <p>Coverage is the share of actual closes inside the model’s 95% intervals. Multi-session forecasts overlap, so errors can be correlated. Past results may not persist. For research only.</p></article></div>
+ <footer><span>Source · ${source(now,'Daily XAU/USD prices')}</span><button class="link" data-tab="markets">Return to markets →</button></footer>`
+ $('downloadModel').onclick=()=>{
+   const counts=new Map(rows.map((r,i)=>[r.date,i+1]))
+   const records=(forward?model.path.slice(0,horizon):trials).map(r=>({
+     training_start:rows[0].date,training_closes:forward?rows.length:counts.get(r.origin),
+     origin:forward?now.date:r.origin,...(!forward&&{target:r.date,actual:r.actual,baseline:r.baseline}),
+     sessions:forward?r.session:horizon,forecast:r.forecast,lower_95:r.lower,upper_95:r.upper,
+     unit:'USD per troy oz',model:model.name+" log price with drift",data_source:research.demo?"Synthetic":"Imported XAU/USD"
+   }))
+   download(records,`${forward?'forecast':'backtest'}-xauusd-${selected.window}-${horizon}s`,Object.keys(records[0]),now.date)
+ }
+}
+function forecastChart(){
+ const model=research.models?.[selected.window]
+ const h=+selected.horizon
+ const forward=selected.forecastMode==='outlook'
+ const rows=forward?trainingWindow().slice(selected.history==='all'?0:-Number(selected.history)):model.tests[h]
+ const lines=[{color:'#087b6b',label:'Spot close',values:rows.map(r=>forward?r.close:r.actual)}]
+ if(!forward)lines.push({color:'#b4771b',label:`${h}-session forecast`,values:rows.map(r=>r.forecast)})
+ legend(lines)
+ if(forward)$('legend').insertAdjacentHTML('beforeend','<span><i class="dash"></i>ARIMA forecast</span><span><i class="band"></i>95% interval</span>')
+ plot(rows.map(r=>r.date),lines,[],280,forward?model.path.slice(0,h):[])
+}
+const labels={xauusd:'Gold spot · XAU/USD',silvertrade:'Gold spot · SilverTrade archive',tanaka:'Japan · TANAKA',bochk:'Hong Kong · BOCHK',sge:'Shanghai · SGE Au99.99',ccb:'Mainland · CCB AU9999',fx_jpy:'FX · JPY per USD',fx_hkd:'FX · HKD per USD',fx_cny:'FX · CNY per USD'}
+for(const [id,brand] of Object.entries(brands))labels[id]??=`${brand.region} · ${brand.name}`
+const fields='series date time bid ask open high low close volume_kg source'.split(' ')
+function dataView(){
+ const key=selected.series, rows=[...series[key]].reverse()
+ const unit=['xauusd','silvertrade'].includes(key)?'USD / troy oz':books[key]?.unit || (brands[key]?.region==='HK'?'HKD / tael':brands[key]?brandUnit(key):key==='ccb'?'CNY / g':'local units per USD')
+ const cols=fields.slice(3,-1).filter(f=>rows.some(r=>r[f]!==undefined))
+ const colTitle={bid:'Bid',ask:'Ask',open:'Open',high:'High',low:'Low',close:key.startsWith('fx')?'FX rate':'Close',volume_kg:'Volume (kg)'}
+ main.innerHTML=`<div class="mainTitle between"><div><h1>Data & sources</h1><p>Original units · Latest observation per local date · All dates in the publisher’s time zone</p></div>
+ ${options('series',Object.fromEntries(Object.entries(labels).filter(([k])=>series[k])),'Select data source')}</div>
+ <section class="panel list"><div class="between listTitle"><div><h2>${labels[key]}</h2>
+ <small>${key} · ${unit} · ${fmt(rows.length,0)} observations${key==='xauusd'?' · Forecast input':key==='silvertrade'?' · Reference only':''}</small></div><button class="link" id="subset">Export series ↓</button></div>
+ <div class="scroll" id="history"><table><thead><tr><th>Date</th><th>Time</th>${cols.map(k=>`<th>${colTitle[k]}</th>`).join('')}<th>Reference</th></tr></thead>
+ <tbody>${rows.map(r=>`<tr><td>${dateText(r.date,true)}</td><td>${r.time||'—'}</td>${cols.map(c=>`<td>${fmt(r[c],key.startsWith('fx')?6:2)}</td>`).join('')}<td>${source(r,'Reference')}</td></tr>`).join('')}</tbody></table></div></section>
+ <div class="info">
+ <div class="panel details"><h2>How to read these prices</h2><p>Bid is the dealer’s buying price. Ask is the selling price. CCB lists the customer’s side, so customer sell maps to bid. The midpoint averages bid and ask. Spread in basis points equals 10,000 × (ask − bid) / midpoint.</p><p>TANAKA posts tax-inclusive JPY/g at 09:30 JST. BOCHK quotes a 9999 bar in HKD per tael. CCB quotes account gold, while SGE reports spot trades and two-way volume. Hong Kong and mainland times use UTC+8.</p></div>
+ <div class="panel details"><h2>Comparing the markets</h2><p>Each line starts at 100 on the first shared date in the window. Each point is one observed session. The dates can have different fixing times. Card changes and sparklines use the selected unit. The international spot chart always uses USD per troy ounce.</p>
+ <p>Hong Kong uses 37.429 g per tael. USD per troy ounce equals local price per gram × 31.1034768 divided by local currency per USD. Conversions use the latest dated reading on or before the observation, at most seven days old. These are end-of-day research conversions. A dash marks missing data.</p></div>
+ </div>`
+ $('subset').onclick=()=>download(series[key],key,fields,last(key).date)
+}
+function download(rows,name,columns=fields,stamp=newest){
+ const encode=v=>'"'+String(v??'').replaceAll('"','""')+'"'
+ const content=[columns.join(','),...rows.map(r=>columns.map(k=>encode(r[k])).join(','))].join('\r\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8;'}))
+ link.download=`${research.demo?"synthetic-":""}${name}-${stamp}.csv`
+ document.body.append(link)
+ link.click()
+ link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+function draw(){
+ if(selected.tab==='markets')marketChart()
+ if(selected.tab==='brands' && $('plot'))brandChart()
+ if(selected.tab==='forecast' && research.models)forecastChart()
+}
+function render(){
+ document.querySelectorAll('nav button').forEach(el=>{
+   const active=el.dataset.tab===selected.tab
+   el.classList.toggle('on',active)
+   el.setAttribute('aria-pressed',String(active))
+ })
+ if(selected.tab==='markets')markets()
+ if(selected.tab==='brands')brandView()
+ if(selected.tab==='forecast')forecastView()
+ if(selected.tab==='data')dataView()
+ draw()
+}
+$('export').onclick=()=>download(observations,'aurum')
+document.addEventListener('click',e=>{
+ if(e.target.closest('a,select'))return
+ const el=e.target.closest('[data-brand],[data-tab],[data-series],[data-choice]')
+ if(!el)return
+ const d=el.dataset
+ const previous=selected.tab
+ if(d.tab)selected.tab=d.tab
+ if(d.tab==='brands'&&el.matches('.watch button')){selected.region='All';selected.asof='latest'}
+ if(el.closest('.outlookLink')||el.id==='globalQuote'){selected.forecastMode='outlook';selected.horizon='5'}
+ if(d.brand){
+   if(previous!=='brands'){selected.region='All';selected.asof='latest'}
+   selected.tab='brands'
+   selected.brand=d.brand
+ }
+ if(d.series){selected.tab='data';selected.series=d.series}
+ if(d.choice==='region')selected.asof='latest'
+ if(d.choice)selected[d.choice]=d.value
+ render()
+ if(previous!==selected.tab)window.scrollTo(0,0)
+ if(d.brand&&previous==='brands')document.querySelector('.detailGrid').scrollIntoView({block:'nearest'})
+})
+document.addEventListener('change',e=>{
+ if(!e.target.matches('select[data-choice]'))return
+ selected[e.target.dataset.choice]=e.target.value
+ render()
+})
+const spotQuote=last('xauusd')
+if(!spotQuote)$('globalQuote').hidden=true
+else $('globalQuote').innerHTML=`<span>Gold spot · ${dateText(spotQuote.date)}</span><strong>$${fmt(spotQuote.close)} / troy oz</strong> ${externalIcon}`
+render()
+let frame
+window.addEventListener('resize',()=>{
+ cancelAnimationFrame(frame)
+ frame=requestAnimationFrame(draw)
+})
+</script></body></html>

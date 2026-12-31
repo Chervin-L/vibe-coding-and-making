@@ -1,0 +1,11 @@
+__pycache__/
+*.csv
+*.zip
+!Aurum-Research.zip
+*.json
+*.html
+!Aurum.html
+.env*
+.streamlit/
+private/
+.venv/
