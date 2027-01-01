@@ -11,7 +11,7 @@ Both demos use synthetic prices and work without a market feed. [View the synthe
 
 If a browser displays the HTML as text, save the file as `Aurum.html` and open the saved copy.
 
-**Dataset note** — The examples below use the author’s personal research data. The project does not include a market dataset. To explore your own prices, import a CSV in **Local research**.
+**Dataset note** — The four dashboard screenshots below use the author’s personal research data. The underlying dataset is not included. The downloadable demos and CSV examples use fictional prices.
 
 ## Explore the dashboard
 
@@ -61,7 +61,9 @@ On Windows, after installation you can open the `code` folder and double-click *
 
 ## CSV format
 
-Save as UTF-8 with this header. The two example rows show fictional dealer quotes. You can try them in a blank local workspace.
+Copy either example into a UTF-8 file named `quotes.csv` and import it in **Local research**. To combine the examples, keep the header only once.
+
+**Dealer quotes.** Enter the dealer’s buyback price in `bid` and retail price in `ask`. These example prices are in JPY per gram.
 
 ```csv
 series,date,time,bid,ask,open,high,low,close,volume_kg,source
@@ -69,7 +71,21 @@ tanaka,2024-03-04,09:30:00,8200,8300,,,,,,
 tanaka,2024-03-05,09:30:00,8250,8340,,,,,,
 ```
 
-Use `YYYY-MM-DD` and optional local time `HH:MM:SS`. Leave unused fields empty. The optional `source` field holds an HTTPS reference link. The app does not fetch prices from it. For duplicate dates in a series, the latest time wins. Imported rows replace existing rows at the same time.
+**Daily spot prices.** Leave `bid` and `ask` empty and fill in `open`, `high`, `low` and `close` in USD per troy ounce. Aurum uses only `xauusd` closes for forecasting. You can inspect `silvertrade` separately in **Data & sources**.
+
+```csv
+series,date,time,bid,ask,open,high,low,close,volume_kg,source
+xauusd,2024-03-04,,,,2040,2051,2032,2048,,
+xauusd,2024-03-05,,,,2048,2060,2041,2054,,
+silvertrade,2024-03-04,,,,2041,2053,2033,2049,,
+silvertrade,2024-03-05,,,,2049,2062,2043,2056,,
+```
+
+These rows are enough to try the charts. A forecast needs at least **259 distinct completed weekday sessions** of `xauusd`. Adding more `silvertrade` rows will not change the forecast.
+
+**Spreadsheet tip.** Check the saved CSV in a text editor. The date should read `2024-03-04`. Aurum rejects slash-formatted dates such as `2024/3/4`. Use `HH:MM:SS` for local time or leave it blank.
+
+Leave unused fields empty. The optional `source` field holds an HTTPS reference link. The app does not fetch prices from it. For duplicate dates in a series, the latest time wins. Imported rows replace existing rows at the same time.
 
 | Series | Required values | Unit |
 |---|---|---|
@@ -83,3 +99,20 @@ Use `YYYY-MM-DD` and optional local time `HH:MM:SS`. Leave unused fields empty. 
 | `fx_jpy`, `fx_hkd`, `fx_cny` | close | Local currency per USD |
 
 For USD comparisons, include exchange rates dated on or before each quote and no more than seven days earlier. The dashboard uses 37.429 grams per Hong Kong tael and 31.1034768 grams per troy ounce.
+
+<details>
+<summary>Reusable prompt for a gold research dashboard</summary>
+
+**Dashboard**
+
+> Build a dashboard for studying gold price trends in Japan, Hong Kong and mainland China. Let users import daily exchange prices and brand-level retail and buyback quotes from a local CSV. Show each product’s date, currency, unit and source. Compare markets on shared dates and leave missing prices blank. Include a synthetic demo that runs without a live feed.
+
+**Forecasting**
+
+> Forecast international gold prices in USD per troy ounce using ARIMA(5,1,5) on daily XAU/USD closes. Show estimates and 95% prediction intervals for 1, 5, 10 and 20 sessions. At each historical forecast date, use only data available at that point. Compare mean absolute error against the last known close. Let users add observations to their CSV and repeat the comparison to see whether a longer history improves accuracy.
+
+**Optional extension** · Aurum currently uses ARIMA. To explore an alternative, try this follow-up prompt.
+
+> Add an LSTM model and compare it with ARIMA and the last close on identical dates and horizons. Fit the data scaler and model on each training window only. Report the error for each horizon.
+
+</details>
