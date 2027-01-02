@@ -1,6 +1,6 @@
 # Personal applications based on vibe coding and vibe making
 
-Explore two demos. Compare gold prices in Aurum or organize a checklist in DeskNote.
+Explore three demos. Compare gold prices in Aurum, organize a checklist in DeskNote, or practice calling a language-model API.
 
 ## GP-Dashboard · Aurum
 
@@ -21,3 +21,9 @@ Turn a sticky note into a project board. Start with the yellow checklist or try 
 <img src="DeskNote/preview.png" width="46%" alt="DeskNote showing two sample workshop sections and two of five tasks completed"> <img src="DeskNote/board.png" width="46%" alt="Mint project board with Ideas, In progress, and Review sections">
 
 **Note:** For more details, click [DeskNote](DeskNote/).
+
+## Agents
+
+Practice calling the Alibaba Bailian API from a notebook. The five cases cover text, images, and tool use. Set `DASHSCOPE_API_KEY` in your environment before running; the notebook does not store the key.
+
+**Note:** For more details, click [Agents](Agents/).
